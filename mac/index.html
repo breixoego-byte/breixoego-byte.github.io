@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Qué MacBook te conviene?</title>
+<meta name="claude:search" content="Cuestionario en español que recomienda un MacBook según tu uso y presupuesto. Incluye catálogo con precios en España, historial de modelos y rumores de próximos lanzamientos.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eaf0;--card:#fff;--ink:#1c1e2b;--mut:#5b5f72;--ac:#3f45a8;--on:#fff;--hi:#e3ec6a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14151d;--card:#20222e;--ink:#eceef6;--mut:#a6aabd;--ac:#aab0ff;--on:#14151d;--hi:#4a4f1c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14151d;--card:#20222e;--ink:#eceef6;--mut:#a6aabd;--ac:#aab0ff;--on:#14151d;--hi:#4a4f1c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px}h1{font-size:2rem;line-height:1.1;margin:0 0 16px;font-weight:800}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:2px solid transparent;border-radius:10px;padding:8px 14px}
+nav button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+.screen{background:var(--card);border:8px solid #23242c;border-radius:18px 18px 4px 4px;padding:18px;min-height:340px}
+.base{height:12px;background:#9a9da8;border-radius:0 0 14px 14px;margin:0 -10px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);margin:8px 0}.opt:hover{border-color:var(--ac)}
+progress{width:100%;accent-color:var(--ac)}h2{margin:8px 0;font-size:1.35rem}h3{margin:18px 0 4px}
+p,ul{margin:6px 0}small,.m{color:var(--mut)}.hi{background:var(--hi);border-radius:10px;padding:10px 12px;margin:12px 0}
+.row{border-top:1px solid var(--bg);padding:10px 0}footer{margin-top:18px}.screen button:not(.opt){background:var(--bg)}a.btn{display:inline-block;background:var(--ac);color:var(--on);border-radius:10px;padding:10px 14px;margin:0 6px 6px 0;text-decoration:none;font-weight:600}
+</style></head><body><main>
+<p style="margin:0 0 10px"><a href="../" style="color:var(--ac);font-weight:600;text-decoration:none">← Tu manzana ideal</a></p>
+<h1>¿Qué MacBook te conviene?</h1>
+<p class="m" style="margin:-8px 0 14px">8 preguntas, 1 minuto, gratis y sin registro.</p>
+<nav id="nav"></nav>
+<div class="screen" id="v" aria-live="polite"></div><div class="base"></div>
+<footer><small>Web no oficial, sin relación con Apple. Datos a 16 de diciembre de 2026. Precios de partida en España, orientativos; compruébalos en apple.com/es. Los precios de reacondicionados cambian con las existencias; algunos son de hace unos tres meses. Fuentes: Apple, Applesfera, Arkaia, Refurb.me, MacRumors (Bloomberg, Mark Gurman).</small></footer>
+</main><script>
+// nombre, precio, potencia, memoria/SSD, kg, pulgadas, pantalla, puertos, espera
+const M=[
+['MacBook Neo (A18 Pro)',799,1,'8 GB / 256 GB',1.23,13,1,0,'neo'],
+['MacBook Air 13" M5',1429,3,'16 GB / 512 GB',1.23,13.6,1,0,'air'],
+['MacBook Air 15" M5',1729,3,'16 GB / 512 GB',1.51,15.3,1,0,'air'],
+['MacBook Pro 14" M6',2329,4,'16 GB / 1 TB',1.55,14,2,1,'base'],
+['MacBook Pro 14" M5 Pro',2949,5,'24 GB / 1 TB',1.6,14,2,1,'pro'],
+['MacBook Pro 16" M5 Pro',3449,5.2,'24 GB / 1 TB',2.14,16,2,1,'pro'],
+['MacBook Pro 14" táctil OLED (M5 Pro)',3349,5,'ampliable a M5 Max',1.38,14,3,1,'pro'],
+['MacBook Pro 16" táctil OLED (M5 Pro)',3949,5.2,'ampliable a M5 Max',1.82,16,3,1,'pro']];
+// generaciones anteriores, reacondicionadas
+const O=[
+['MacBook Air 13" M2 reacondicionado',692,2,'8 o 16 GB',1.24,13.6,1,0,'old'],
+['MacBook Air 15" M3 reacondicionado',903,2,'8 a 24 GB',1.51,15.3,1,0,'old'],
+['MacBook Air 13" M4 reacondicionado',929,2.8,'16 GB o más',1.24,13.6,1,0,'old'],
+['MacBook Air 15" M4 reacondicionado',1179,2.8,'16 GB o más',1.51,15.3,1,0,'old'],
+['MacBook Pro 14" M3 reacondicionado',1185,2.2,'8 a 24 GB',1.55,14,2,1,'old'],
+['MacBook Pro 14" M4 reacondicionado',1515,3.8,'16 a 32 GB',1.55,14,2,1,'old'],
+['MacBook Pro 14" M4 Pro reacondicionado',2099,4.8,'24 GB o más',1.6,14,2,1,'old'],
+['MacBook Pro 16" M4 Pro reacondicionado',2539,5,'24 GB o más',2.14,16,2,1,'old']];
+const Q=[
+['uso','¿Para qué lo usarás sobre todo?',[['Internet, documentos, clases y series',1],['Programar o estudiar informática',2],['Editar fotos o diseñar',3],['Editar vídeo, 3D o usar inteligencia artificial en el propio ordenador',5]]],
+['vm','¿Usarás máquinas virtuales? Es tener otro sistema, como Windows o un servidor, funcionando dentro del Mac.',[['No',0],['No sé qué es',0],['Sí, una o dos sencillas',2],['Sí, varias a la vez',4]]],
+['eur','¿Cuál es tu presupuesto máximo?',[['1.000 €',1000],['1.500 €',1500],['2.500 €',2500],['3.500 €',3500],['Sin límite',99999]]],
+['mov','¿Cuánto lo vas a transportar?',[['A diario',2],['De vez en cuando',1],['Casi siempre en la mesa',0]]],
+['tam','¿Qué tamaño de pantalla prefieres?',[['Compacto (13-14")',13],['Grande (15-16")',16],['Me da igual',0]]],
+['scr','¿Qué le pides a la pantalla?',[['Con que se vea bien me vale',1],['Más brillo, contraste y fluidez',2],['Poder tocarla, como una tablet',3]]],
+['pt','¿Quieres conectar una tele o monitor (HDMI) o la tarjeta de una cámara sin adaptadores?',[['No',0],['No lo sé',0],['Sí',1]]],
+['t','¿Cuándo lo necesitas?',[['Ya',0],['Puedo esperar a primavera de 2027',1],['Puedo esperar a finales de 2027',2]]]];
+const W={neo:[1,'MacBook Neo 2 con A19 Pro y 12 GB, hacia febrero o marzo de 2027'],air:[1,'MacBook Air M6, hacia febrero o marzo de 2027'],base:[2,'MacBook Pro 14" con M7 en 2027 (las fechas varían según la fuente)'],pro:[2,'MacBook Pro táctil con M7 Pro y M7 Max, a finales de 2027']};
+let i=0,a={},tab=0;const v=document.getElementById('v');
+const eur=n=>n.toLocaleString('es-ES',{useGrouping:'always'})+' €';
+function score(m){const n=Math.max(a.uso,a.vm);let s=-m[1]/250-Math.max(0,m[2]-n)*3;
+if(m[2]<n)s-=(n-m[2])*30;if(m[1]>a.eur)s-=60+(m[1]-a.eur)/10;
+if(a.scr>m[6])s-=(a.scr-m[6])*15;if(a.tam==13&&m[5]>14)s-=10;if(a.tam==16&&m[5]<15)s-=12;
+if(a.pt&&!m[7])s-=14;return s-a.mov*(m[4]-1.2)*10-(m[8]=='old'?10:0)}
+function quiz(){
+if(i<Q.length){const q=Q[i];v.innerHTML=`<progress max="${Q.length}" value="${i}"></progress><small>Pregunta ${i+1} de ${Q.length}</small><h2>${q[1]}</h2>`+q[2].map(o=>`<button class="opt" data-v="${o[1]}">${o[0]}</button>`).join('')+(i?'<button id="back">Atrás</button>':'');
+v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{a[q[0]]=+b.dataset.v;i++;quiz()});
+if(i)v.querySelector('#back').onclick=()=>{i--;quiz()};return}
+const by=(x,y)=>score(y)-score(x),r=[...M].sort(by),m=[...M,...O].sort(by)[0],old=m[8]=='old',alt=old?r[0]:r[1],n=Math.max(a.uso,a.vm),w=W[m[8]];
+const prev=O.filter(x=>x!==m&&x[1]<=a.eur&&x[2]>=n).sort(by).slice(0,3);
+const why=[],kg=String(m[4]).replace('.',',');
+if(m[2]>=a.uso)why.push({1:'Te sobra para internet, documentos y clases.',2:'Sirve para programar y estudiar informática.',3:'Puede con la edición de fotos y el diseño.',5:'Tiene potencia para vídeo, 3D e inteligencia artificial.'}[a.uso]);
+why.push(a.mov==2&&m[4]<1.4?`Es ligero (unos ${kg} kg), ideal para llevarlo a diario.`:`Pesa unos ${kg} kg.`);
+if(a.tam&&(a.tam==16)==(m[5]>=15))why.push('Tiene el tamaño de pantalla que querías.');
+if(a.scr>1&&m[6]>=a.scr)why.push('Tiene la pantalla que pedías.');
+if(a.pt&&m[7])why.push('Conectas HDMI y tarjetas de cámara sin adaptadores.');
+if(m[1]<=a.eur&&a.eur<99999)why.push(`Entra en tu máximo de ${eur(a.eur)}.`);
+why.push(`Memoria y disco: ${m[3]}.`);
+if(old)why.push('Es de una generación anterior, pero encaja mejor con tus respuestas que los nuevos.');
+if(n>=4)why.push('Para varias máquinas virtuales, elige 32 GB o más.');else if(a.vm)why.push('Para máquinas virtuales, mejor 16 GB como mínimo; 24 si puedes.');
+const warn=[];
+if(old&&m[3].startsWith('8'))warn.push('El precio más bajo suele ser de 8 GB; con 16 GB cuesta más.');
+if(m[1]>a.eur)warn.push(`Se pasa de tu presupuesto en ${eur(m[1]-a.eur)}. Mira reacondicionados o un modelo anterior.`);
+if(m[2]<n)warn.push('Se queda corto de potencia para lo que has descrito.');
+if(a.scr>m[6])warn.push('No tiene la pantalla que pedías.');
+if(a.pt&&!m[7])warn.push('No trae HDMI ni SD: necesitarás un adaptador.');
+v.innerHTML=`<small>Tu recomendación</small><h2>${m[0]}</h2><p><b>Desde ${eur(m[1])}</b></p><h3>Por qué este</h3><ul>${why.map(x=>`<li>${x}</li>`).join('')}</ul>${warn.map(x=>`<p><b>Ojo:</b> ${x}</p>`).join('')}
+<p><a class="btn" target="_blank" rel="noopener" href="https://www.apple.com/es/${old?'shop/refurbished/mac':m[0].includes('Neo')?'macbook-neo/':m[0].includes('Air')?'macbook-air/':'macbook-pro/'}">${old?'Buscar reacondicionados en Apple':'Verlo en la web de Apple'}</a><button id="share">Compartir resultado</button></p><p class="m" id="msg"></p>
+<div class="hi">${old?'<b>Antes de comprar:</b> revisa la garantía, la memoria y el estado de la batería.':a.t>=w[0]?'<b>Yo esperaría:</b> se rumorea el '+w[1]+'. No está confirmado.':'<b>Cómpralo cuando lo necesites.</b> Lo siguiente: '+w[1]+' (rumor).'}</div>
+<p>${old?'Si lo prefieres nuevo':'Alternativa nueva'}: <b>${alt[0]}</b>, desde ${eur(alt[1])}.</p>
+<h3>Generaciones anteriores en tu presupuesto</h3>${prev.length?rows(prev.map(x=>[x[0],`Desde unos ${eur(x[1])}${x[1]<m[1]?', ahorras unos '+eur(m[1]-x[1]):''}. ${x[3]}`])):'<p class="m">Ninguna cubre lo que necesitas por ese precio.</p>'}<button id="again">Repetir el cuestionario</button>`;
+v.querySelector('#share').onclick=async()=>{const t=`Mi MacBook ideal es el ${m[0]}. Descubre el tuyo:`,u=location.origin+location.pathname,out=v.querySelector('#msg');
+try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);out.textContent='Copiado. Ya puedes pegarlo donde quieras.'}}catch(e){if(e.name!='AbortError')out.textContent=t+' '+u}};
+v.querySelector('#again').onclick=()=>{i=0;a={};quiz()}}
+const rows=l=>l.map(x=>`<div class="row"><b>${x[0]}</b><br><span class="m">${x[1]}</span></div>`).join('');
+const views=[['Cuestionario',quiz],
+['Modelos',()=>v.innerHTML='<h2>A la venta</h2>'+rows(M.map(m=>[m[0],`Desde ${eur(m[1])}. ${m[3]}`]))+'<h2>Anteriores (reacondicionados)</h2>'+rows(O.map(m=>[m[0],`Desde unos ${eur(m[1])}. ${m[3]}`]))],
+['Historial',()=>v.innerHTML='<h2>Últimos años</h2>'+rows([['2026','Marzo: Neo, Air M5, Pro M5 Pro/Max. Octubre: Pro M6 y Pro táctil OLED'],['2025','Air M4; Pro 14" M5'],['2024','Air M3; Pro M4, M4 Pro y M4 Max'],['2023','Pro M2 Pro/Max; Air 15" M2; Pro M3'],['2022','Air M2 rediseñado; Pro 13" M2'],['2021','Pro 14" y 16" con M1 Pro/Max'],['2020','Primeros Air y Pro con M1']])],
+['Rumores',()=>v.innerHTML='<h2>Sin confirmar por Apple</h2>'+rows([['Febrero o marzo de 2027','Neo 2 (A19 Pro, 12 GB, quizá nuevos colores) y Air M6 sin cambio de diseño'],['2027','Pro 14" básico con M7, quizá con Dynamic Island'],['Finales de 2027','Pro táctil con M7 Pro y M7 Max; no habría M6 Pro ni M6 Max'],['Finales de 2027 o 2028','Air rediseñado con pantalla OLED']])]];
+const nav=document.getElementById('nav');
+views.forEach(([t,f],k)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',!k);b.onclick=()=>{[...nav.children].forEach(c=>c.setAttribute('aria-pressed',c==b));f()};nav.append(b)});
+quiz();
+</script></body></html>
