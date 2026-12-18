@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Qué iPhone te conviene?</title>
+<meta name="claude:search" content="Cuestionario en español que recomienda un iPhone según tu uso, cámara, batería y presupuesto. Incluye modelos a la venta en España, historial y rumores de 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eaf0;--card:#fff;--ink:#1c1e2b;--mut:#5b5f72;--ac:#3f45a8;--on:#fff;--hi:#e3ec6a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14151d;--card:#20222e;--ink:#eceef6;--mut:#a6aabd;--ac:#aab0ff;--on:#14151d;--hi:#4a4f1c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14151d;--card:#20222e;--ink:#eceef6;--mut:#a6aabd;--ac:#aab0ff;--on:#14151d;--hi:#4a4f1c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px}h1{font-size:2rem;line-height:1.1;margin:0 0 16px;font-weight:800}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:2px solid transparent;border-radius:10px;padding:8px 14px}
+nav button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+.screen{background:var(--card);border:8px solid #23242c;border-radius:18px 18px 4px 4px;padding:18px;min-height:340px}
+.base{height:12px;background:#9a9da8;border-radius:0 0 14px 14px;margin:0 -10px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);margin:8px 0}.opt:hover{border-color:var(--ac)}
+progress{width:100%;accent-color:var(--ac)}h2{margin:8px 0;font-size:1.35rem}h3{margin:18px 0 4px}
+p,ul{margin:6px 0}small,.m{color:var(--mut)}.hi{background:var(--hi);border-radius:10px;padding:10px 12px;margin:12px 0}
+.row{border-top:1px solid var(--bg);padding:10px 0}footer{margin-top:18px}.screen button:not(.opt){background:var(--bg)}a.btn{display:inline-block;background:var(--ac);color:var(--on);border-radius:10px;padding:10px 14px;margin:0 6px 6px 0;text-decoration:none;font-weight:600}
+</style></head><body><main>
+<p style="margin:0 0 10px"><a href="../" style="color:var(--ac);font-weight:600;text-decoration:none">← Tu manzana ideal</a></p>
+<h1>¿Qué iPhone te conviene?</h1>
+<p class="m" style="margin:-8px 0 14px">8 preguntas, 1 minuto, gratis y sin registro.</p>
+<nav id="nav"></nav>
+<div class="screen" id="v" aria-live="polite"></div><div class="base"></div>
+<footer><small>Web no oficial, sin relación con Apple. Datos a 18 de diciembre de 2026. Precios de Apple España de 256 GB; los reacondicionados son orientativos y cambian con las existencias. Fuentes: Apple España, Neoteo, Back Market, MacRumors, Applesfera.</small></footer>
+</main><script>
+// nombre, precio, pulgadas, Hz, camara 1-4, bateria 1-5, capacidad, tipo, enlace
+const M=[
+['iPhone 17e',859,6.1,60,1,2,'256 GB','e','iphone-17e/'],
+['iPhone 17',1109,6.3,120,2,3,'256 GB','n','iphone-17/'],
+['iPhone Air',1319,6.5,120,1,1,'256 GB','air','iphone-air/'],
+['iPhone 18 Pro',1469,6.3,120,4,4,'256 GB','pro','iphone-18-pro/'],
+['iPhone 18 Pro Max',1619,6.9,120,4,5,'256 GB','pro','iphone-18-pro/'],
+['iPhone Duo (plegable)',2339,6.9,120,3,3,'256 GB','duo','iphone/']];
+const O=[
+['iPhone 15 reacondicionado',350,6.1,60,2,2,'128 GB o más','old'],
+['iPhone 16 reacondicionado',580,6.1,60,2,3,'128 GB o más','old'],
+['iPhone 17 reacondicionado',757,6.3,120,2,3,'256 GB','old'],
+['iPhone 17 Pro reacondicionado',970,6.3,120,4,3.5,'256 GB','old'],
+['iPhone 17 Pro Max reacondicionado',977,6.9,120,4,4.5,'256 GB','old']];
+const Q=[
+['uso','¿Para qué usas más el móvil?',[['Mensajes, llamadas y redes sociales',0],['Fotos y vídeos de la familia y los viajes',1],['Juegos, series y vídeos',2],['Trabajo, correo y gestiones',3]]],
+['cam','¿Qué esperas de la cámara?',[['Que salga bien y ya',1],['Buenas fotos también de noche y un zoom sencillo',2],['Mucho zoom, retratos y vídeo casi profesional',4],['No lo sé',2]]],
+['bat','¿Cuánto te importa la batería?',[['La cargo cada noche y me vale',2],['Que aguante todo el día sin mirar el porcentaje',3],['Que dure más de un día',4.5]]],
+['eur','¿Cuál es tu presupuesto máximo?',[['600 €',600],['900 €',900],['1.200 €',1200],['1.600 €',1600],['Sin límite',99999]]],
+['tam','¿Qué tamaño o formato prefieres?',[['Pequeño, para el bolsillo',1],['Grande, para ver más',2],['Lo más fino y ligero posible',3],['Un plegable que se abre como una tablet',4],['Me da igual',0]]],
+['hz','¿Te importa que la pantalla vaya muy fluida (120 Hz)? Se nota al deslizar y al jugar.',[['Me da igual',0],['No sé qué es',0],['Sí, quiero que vaya fluida',1]]],
+['act','¿Qué móvil tienes ahora?',[['Android o un iPhone de hace más de 5 años',0],['Un iPhone de hace 3 o 4 años',1],['Un iPhone reciente, de 2025 o 2026',2]]],
+['t','¿Cuándo lo necesitas?',[['Ya',0],['Puedo esperar a primavera de 2027',1],['No tengo prisa',2]]]];
+const W={e:[1,'iPhone 18e, hacia marzo de 2027'],n:[1,'iPhone 18 estándar, hacia marzo de 2027'],air:[1,'iPhone Air 2, hacia marzo de 2027, con segunda cámara y más batería'],pro:[2,'siguiente generación Pro, que llegaría en otoño de 2027 si Apple mantiene su calendario'],duo:[2,'segunda generación del plegable; aún no hay rumores claros']};
+let i=0,a={},tab=0;const v=document.getElementById('v');
+const eur=n=>n.toLocaleString('es-ES',{useGrouping:'always'})+' €';
+const bn=()=>Math.max([2,3,4,3][a.uso],a.bat),hn=()=>Math.max(a.hz,a.uso==2?1:0);
+function score(m){let s=-m[1]/250,c=a.cam,b=bn();
+s-=m[4]<c?(c-m[4])*18:(m[4]-c)*2;s-=m[5]<b?(b-m[5])*12:(m[5]-b)*1.5;
+if(hn()&&m[3]<120)s-=15;
+if(a.tam==1&&m[2]>6.3)s-=10;if(a.tam==2&&m[2]<6.7)s-=12;if(a.tam==3&&m[7]!='air')s-=25;
+if(a.tam==4&&m[7]!='duo')s-=60;if(a.tam!=4&&m[7]=='duo')s-=35;
+if(m[1]>a.eur)s-=60+(m[1]-a.eur)/10;return s-(m[7]=='old'?10:0)}
+function quiz(){
+if(i<Q.length){const q=Q[i];v.innerHTML=`<progress max="${Q.length}" value="${i}"></progress><small>Pregunta ${i+1} de ${Q.length}</small><h2>${q[1]}</h2>`+q[2].map(o=>`<button class="opt" data-v="${o[1]}">${o[0]}</button>`).join('')+(i?'<button id="back">Atrás</button>':'');
+v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{a[q[0]]=+b.dataset.v;i++;quiz()});
+if(i)v.querySelector('#back').onclick=()=>{i--;quiz()};return}
+const by=(x,y)=>score(y)-score(x),r=[...M].sort(by),m=[...M,...O].sort(by)[0],old=m[7]=='old',alt=old?r[0]:r[1],w=W[m[7]],c=a.cam,b=bn();
+const prev=O.filter(x=>x!==m&&x[1]<=a.eur&&x[4]>=c).sort(by).slice(0,3);
+const why=[];
+why.push(m[4]>=4?'Tiene teleobjetivo y una cámara pensada para foto exigente.':m[4]>=2?'Tiene dos cámaras: gran angular y ultra gran angular.':'Su cámara cumple de sobra en el día a día.');
+if(m[5]>=b)why.push(b>=4.5?'Es de los que más batería tienen.':b>=3?'La batería aguanta todo el día.':'La batería te sobra para tu uso.');
+if(hn()&&m[3]>=120)why.push('Pantalla de 120 Hz, muy fluida.');
+if(m[7]=='air')why.push('Es el más fino y ligero de la gama.');
+if(m[7]=='duo')why.push('Es el primer iPhone plegable de Apple.');
+if(a.tam&&a.tam<3&&(a.tam==1?m[2]<=6.3:m[2]>=6.7))why.push('Tiene el tamaño que querías.');
+if(m[1]<=a.eur&&a.eur<99999)why.push(`Entra en tu máximo de ${eur(a.eur)}.`);
+why.push(`Capacidad: ${m[6]}.`);
+const warn=[];
+if(m[1]>a.eur)warn.push(`Se pasa de tu presupuesto en ${eur(m[1]-a.eur)}. Mira reacondicionados.`);
+if(m[4]<c)warn.push('La cámara queda por debajo de lo que esperas.');
+if(m[5]<b)warn.push('La batería queda por debajo de lo que pides.');
+if(hn()&&m[3]<120)warn.push('No tiene pantalla de 120 Hz.');
+v.innerHTML=`<small>Tu recomendación</small><h2>${m[0]}</h2><p><b>Desde ${old?'unos ':''}${eur(m[1])}</b></p><h3>Por qué este</h3><ul>${why.map(x=>`<li>${x}</li>`).join('')}</ul>${warn.map(x=>`<p><b>Ojo:</b> ${x}</p>`).join('')}
+<p><a class="btn" target="_blank" rel="noopener" href="https://www.apple.com/es/${old?'shop/refurbished/iphone':m[8]}">${old?'Buscar reacondicionados en Apple':'Verlo en la web de Apple'}</a><button id="share">Compartir resultado</button></p><p class="m" id="msg"></p>
+<div class="hi">${old?'<b>Antes de comprar:</b> revisa la garantía, el estado de la batería y que sea libre de operador.':a.t>=w[0]?'<b>Yo esperaría:</b> se rumorea el '+w[1]+'. No está confirmado.':'<b>Cómpralo cuando lo necesites.</b> Lo siguiente: '+w[1]+' (rumor).'}</div>
+${a.act==2?'<p class="m">Si ya tienes un iPhone de 2025 o 2026, quizá no te haga falta cambiar: prueba antes con cambiar la batería.</p>':''}
+<p>${old?'Si lo prefieres nuevo':'Alternativa nueva'}: <b>${alt[0]}</b>, desde ${eur(alt[1])}.</p>
+<h3>Generaciones anteriores en tu presupuesto</h3>${prev.length?rows(prev.map(x=>[x[0],`Desde unos ${eur(x[1])}${x[1]<m[1]?', ahorras unos '+eur(m[1]-x[1]):''}.`])):'<p class="m">Ninguna cubre lo que necesitas por ese precio.</p>'}<button id="again">Repetir el cuestionario</button>`;
+v.querySelector('#share').onclick=async()=>{const t=`Mi iPhone ideal es el ${m[0]}. Descubre el tuyo:`,u=location.origin+location.pathname,out=v.querySelector('#msg');
+try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);out.textContent='Copiado. Ya puedes pegarlo donde quieras.'}}catch(e){if(e.name!='AbortError')out.textContent=t+' '+u}};
+v.querySelector('#again').onclick=()=>{i=0;a={};quiz()}}
+const rows=l=>l.map(x=>`<div class="row"><b>${x[0]}</b><br><span class="m">${x[1]}</span></div>`).join('');
+const views=[['Cuestionario',quiz],
+['Modelos',()=>v.innerHTML='<h2>A la venta</h2>'+rows(M.map(m=>[m[0],`Desde ${eur(m[1])}. ${m[2]}" · ${m[3]} Hz`]))+'<h2>Anteriores (reacondicionados)</h2>'+rows(O.map(m=>[m[0],`Desde unos ${eur(m[1])}. ${m[2]}" · ${m[3]} Hz`]))],
+['Historial',()=>v.innerHTML='<h2>Últimos años</h2>'+rows([['2026','Marzo: iPhone 17e. Septiembre: iPhone 18 Pro y Pro Max. Octubre: iPhone Duo, el primer plegable'],['2025','iPhone 16e; iPhone 17, iPhone Air y iPhone 17 Pro y Pro Max'],['2024','iPhone 16, 16 Plus, 16 Pro y 16 Pro Max'],['2023','iPhone 15, con USB-C'],['2022','iPhone 14 y 14 Pro, con Dynamic Island en los Pro'],['2021','iPhone 13'],['2020','iPhone 12, los primeros con 5G']])],
+['Rumores',()=>v.innerHTML='<h2>Sin confirmar por Apple</h2>'+rows([['Marzo de 2027','iPhone 18 estándar, quizá con el mismo diseño que el 17'],['Marzo de 2027','iPhone 18e, con chip A20 y una sola cámara'],['Marzo de 2027','iPhone Air 2, con segunda cámara ultra gran angular y más batería'],['Dudoso','Un rumor dice que el Air 2 sustituiría al 18 estándar']])]];
+const nav=document.getElementById('nav');
+views.forEach(([t,f],k)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',!k);b.onclick=()=>{[...nav.children].forEach(c=>c.setAttribute('aria-pressed',c==b));f()};nav.append(b)});
+quiz();
+</script></body></html>
